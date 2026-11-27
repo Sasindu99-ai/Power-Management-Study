@@ -8,8 +8,8 @@ import glob
 # ==========================================
 # Change these dates to filter which files to process
 # Format: 'YYYY-MM-DD'
-START_DATE = '2026-01-27'
-END_DATE = '2026-07-26'
+START_DATE = "2026-07-27"
+END_DATE = "2026-11-26"
 
 # Base paths
 BASE_DATA_DIR = os.path.join('data', 'gensum')
