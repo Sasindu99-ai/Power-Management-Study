@@ -1,0 +1,6 @@
+situation_type,Total_MW,pct_Coal,pct_Major_Hydro,pct_Thermal_Oil,pct_Solar,pct_Wind,pct_SPP_Minihydro,pct_SPP_Biomass,n_intervals,share_of_time_pct
+Normal Weekday,2342.22,27.55,28.44,19.58,17.23,2.95,3.62,0.62,16550,62.0
+Weekend,2150.79,27.46,28.88,16.55,19.98,3.03,3.48,0.62,6262,23.46
+Weather / Monsoon Floods (May–Jun),2197.23,32.18,22.54,15.4,18.69,6.15,4.22,0.82,1984,7.43
+Holiday (Calendar Effect),1986.94,30.94,28.83,14.96,18.29,2.47,3.7,0.8,1520,5.69
+Grid Disturbance / Outlier Event,1778.7,20.51,40.35,10.43,19.65,3.27,5.07,0.72,379,1.42

@@ -1,0 +1,419 @@
+# Shared Model Assumptions for Sri Lanka PHS vs BESS Screening Study
+# Every numeric parameter used in Notebooks 01, 02, and 03 traces here or to Cleaned Data/.
+# Schema per parameter: value, unit, low, high, source, confidence, notes
+
+general:
+  random_seed:
+    value: 42
+    unit: "-"
+    low: 42
+    high: 42
+    source: "Reproducibility standard"
+    confidence: "data-derived"
+    notes: "Fixed seed for all stochastic/sampling operations"
+  dt_hours:
+    value: 0.25
+    unit: "hours"
+    low: 0.25
+    high: 0.25
+    source: "Cleaned Data/Load Curve/ (15-minute intervals)"
+    confidence: "data-derived"
+    notes: "95 intervals/day (00:15 to 23:45); 281 observed days (Jan 27-Nov 26, 2026) = 26,695 intervals"
+  annualization_factor:
+    value: 1.2989
+    unit: "ratio"
+    low: 1.2989
+    high: 1.2989
+    source: "365 / 281 observed days in Cleaned Data/Load Curve/"
+    confidence: "data-derived"
+    notes: "Scales 281 observed days (Jan-Nov 2026) to 365-day annual estimates; Dec & Aug-Nov gaps are a limitation"
+  lkr_per_usd:
+    value: 300.0
+    unit: "LKR/USD"
+    low: 285.0
+    high: 325.0
+    source: "placeholder - to confirm with CEB"
+    confidence: "placeholder-to-confirm-with-CEB"
+    notes: "Approximate 2026 exchange rate for converting PUCSL LKR/kWh tariffs to USD/MWh"
+  project_horizon_years:
+    value: 50
+    unit: "years"
+    low: 40
+    high: 60
+    source: "NREL ATB 2024 PSH equipment/project horizon (https://atb.nrel.gov/)"
+    confidence: "literature"
+    notes: "Common evaluation horizon so PHS and BESS (with replacements) are compared fairly"
+  discount_rate:
+    value: 0.08
+    unit: "fraction/yr"
+    low: 0.05
+    high: 0.12
+    source: "placeholder - to confirm with CEB"
+    confidence: "placeholder-to-confirm-with-CEB"
+    notes: "Real social/utility discount rate (8% base; 5-12% sensitivity)"
+
+surplus_definition:
+  must_run_floor_mw:
+    value: 850.0
+    unit: "MW"
+    low: 600.0
+    high: 1100.0
+    source: "placeholder - to confirm with CEB"
+    confidence: "placeholder-to-confirm-with-CEB"
+    notes: "Method A floor: ~2 Coal units (540 MW) + Major Hydro environmental/spinning (150 MW) + Oil spinning/Biomass/Minihydro (160 MW)"
+  midday_window_start_hour:
+    value: 10
+    unit: "hour (0-23)"
+    low: 9
+    high: 11
+    source: "Cleaned Data/Load Curve/ solar profile"
+    confidence: "data-derived"
+    notes: "Start of midday high-solar / low-net-load window"
+  midday_window_end_hour:
+    value: 15
+    unit: "hour (0-23)"
+    low: 14
+    high: 16
+    source: "Cleaned Data/Load Curve/ solar profile"
+    confidence: "data-derived"
+    notes: "End of midday high-solar / low-net-load window (exclusive of hour 16)"
+  threshold_solar_percentile:
+    value: 75.0
+    unit: "percentile"
+    low: 65.0
+    high: 85.0
+    source: "placeholder - to confirm with CEB"
+    confidence: "placeholder-to-confirm-with-CEB"
+    notes: "Method B: solar above this percentile of midday (10:00-15:00) solar output is treated as surplus"
+  evening_peak_start_hour:
+    value: 18
+    unit: "hour (0-23)"
+    low: 18
+    high: 19
+    source: "Cleaned Data/Night Peak Data/ (19:00 peak)"
+    confidence: "data-derived"
+    notes: "Start of evening peak discharge window"
+  evening_peak_end_hour:
+    value: 22
+    unit: "hour (0-23)"
+    low: 21
+    high: 23
+    source: "Cleaned Data/Load Curve/ evening demand curve"
+    confidence: "data-derived"
+    notes: "End of evening peak discharge window"
+
+phs:
+  round_trip_efficiency:
+    value: 0.78
+    unit: "fraction"
+    low: 0.70
+    high: 0.82
+    source: "NREL ATB 2024 PSH (https://atb.nrel.gov/) ~80% central, 70-87% literature"
+    confidence: "literature"
+    notes: "Split evenly into sqrt(RTE) for charge and discharge"
+  lifetime_years:
+    value: 50
+    unit: "years"
+    low: 40
+    high: 60
+    source: "NREL ATB 2024 / IEC (50 yr electromechanical, 100 yr civil)"
+    confidence: "literature"
+    notes: "No mid-horizon full replacement within 50-year analysis"
+  capex_power_usd_per_kw:
+    value: 1100.0
+    unit: "USD/kW"
+    low: 800.0
+    high: 1600.0
+    source: "NREL ATB 2024 & CEB Maha Oya benchmark (~$900M for 600 MW / 6h)"
+    confidence: "literature"
+    notes: "Power-related civil/electromechanical cost (tunnels, powerhouse, turbines)"
+  capex_energy_usd_per_kwh:
+    value: 75.0
+    unit: "USD/kWh"
+    low: 45.0
+    high: 120.0
+    source: "NREL ATB 2024 / PNNL Storage Cost Database"
+    confidence: "literature"
+    notes: "Energy-related reservoir excavation/impoundment cost"
+  om_pct_capex_per_year:
+    value: 0.012
+    unit: "fraction/yr"
+    low: 0.008
+    high: 0.020
+    source: "NREL ATB 2024 PSH O&M"
+    confidence: "literature"
+    notes: "Annual fixed + variable O&M as fraction of initial CapEx"
+  depth_of_discharge:
+    value: 0.90
+    unit: "fraction"
+    low: 0.85
+    high: 0.95
+    source: "Engineering standard (dead storage / minimum operating head)"
+    confidence: "literature"
+    notes: "Usable reservoir fraction"
+  self_discharge_per_hour:
+    value: 0.0001
+    unit: "fraction/hr"
+    low: 0.0
+    high: 0.0003
+    source: "placeholder - to confirm with CEB"
+    confidence: "placeholder-to-confirm-with-CEB"
+    notes: "Evaporation/seepage loss"
+  ramp_time_minutes:
+    value: 2.0
+    unit: "minutes"
+    low: 1.0
+    high: 5.0
+    source: "IEC / NREL PSH operational characteristics"
+    confidence: "literature"
+    notes: "Synchronized spinning-to-generate response; slower than inverter-based BESS"
+  site_head_m:
+    value: 520.0
+    unit: "meters"
+    low: 250.0
+    high: 600.0
+    source: "CEB Maha Oya Pumped Storage (~520 m gross head)"
+    confidence: "literature"
+    notes: "Used in physical water-volume check E = rho * g * h * V * eta"
+  turbine_efficiency:
+    value: 0.88
+    unit: "fraction"
+    low: 0.85
+    high: 0.92
+    source: "NREL / IEC hydraulic turbine-generator efficiency"
+    confidence: "literature"
+    notes: "Generating-only efficiency used for upper-reservoir volume sizing"
+
+bess:
+  round_trip_efficiency:
+    value: 0.88
+    unit: "fraction"
+    low: 0.85
+    high: 0.95
+    source: "NREL ATB 2024 Utility-Scale Li-ion BESS (https://atb.nrel.gov/)"
+    confidence: "literature"
+    notes: "AC-AC round-trip efficiency including inverter and HVAC auxiliaries"
+  lifetime_years:
+    value: 15
+    unit: "years"
+    low: 10
+    high: 15
+    source: "NREL ATB 2024 Utility-Scale BESS"
+    confidence: "literature"
+    notes: "Requires cell/pack augmentation or replacement at end of life"
+  replacement_cost_fraction:
+    value: 0.65
+    unit: "fraction of initial CapEx"
+    low: 0.50
+    high: 0.80
+    source: "NREL ATB 2024 BESS cost decline / balance-of-plant reuse"
+    confidence: "literature"
+    notes: "Replaces battery modules every 15 years while reusing civil/grid interconnection"
+  capex_power_usd_per_kw:
+    value: 280.0
+    unit: "USD/kW"
+    low: 200.0
+    high: 400.0
+    source: "NREL ATB 2024 Utility-Scale LFP BESS"
+    confidence: "literature"
+    notes: "Inverter, transformer, switchgear, BOS"
+  capex_energy_usd_per_kwh:
+    value: 260.0
+    unit: "USD/kWh"
+    low: 180.0
+    high: 350.0
+    source: "NREL ATB 2024 Utility-Scale LFP BESS"
+    confidence: "literature"
+    notes: "Battery enclosures, cells, BMS, thermal management"
+  om_pct_capex_per_year:
+    value: 0.025
+    unit: "fraction/yr"
+    low: 0.015
+    high: 0.035
+    source: "NREL ATB 2024 BESS O&M"
+    confidence: "literature"
+    notes: "Annual O&M + routine augmentation allowance"
+  depth_of_discharge:
+    value: 0.85
+    unit: "fraction"
+    low: 0.80
+    high: 0.90
+    source: "LFP utility BESS manufacturer standard"
+    confidence: "literature"
+    notes: "Usable SoC window (e.g. 10%-95%)"
+  self_discharge_per_hour:
+    value: 0.0004
+    unit: "fraction/hr"
+    low: 0.0001
+    high: 0.0008
+    source: "NREL / PNNL BESS standby losses"
+    confidence: "literature"
+    notes: "Includes auxiliary HVAC/BMS standby draw (~1%/day)"
+  ramp_time_seconds:
+    value: 0.2
+    unit: "seconds"
+    low: 0.05
+    high: 1.0
+    source: "IEEE 2800 / NREL grid-forming inverter specs"
+    confidence: "literature"
+    notes: "Sub-second synthetic inertia and fast frequency response"
+
+generation_costs_usd_per_mwh:
+  Thermal-Oil:
+    value: 220.0
+    unit: "USD/MWh"
+    low: 155.0
+    high: 270.0
+    source: "PUCSL Sri Lanka tariff/cost filings (~66-81 LKR/kWh total; ~46 LKR/kWh fuel)"
+    confidence: "literature"
+    notes: "Furnace oil / diesel peaking & IPP thermal; primary fuel displaced in evening peak"
+  Coal:
+    value: 80.0
+    unit: "USD/MWh"
+    low: 65.0
+    high: 90.0
+    source: "PUCSL Sri Lanka (~23-25 LKR/kWh total; ~19.6 LKR/kWh fuel)"
+    confidence: "literature"
+    notes: "Lakvijaya Coal baseload"
+  Major Hydro:
+    value: 7.0
+    unit: "USD/MWh"
+    low: 5.0
+    high: 10.0
+    source: "PUCSL Sri Lanka (~1.8-2.1 LKR/kWh)"
+    confidence: "literature"
+    notes: "Zero fuel cost; O&M/capacity only"
+  SPP Minihydro:
+    value: 46.0
+    unit: "USD/MWh"
+    low: 38.0
+    high: 55.0
+    source: "PUCSL Sri Lanka (~13.76 LKR/kWh)"
+    confidence: "literature"
+    notes: "Run-of-river small hydro PPA"
+  Solar:
+    value: 65.0
+    unit: "USD/MWh"
+    low: 50.0
+    high: 88.0
+    source: "PUCSL Sri Lanka (~19.47 LKR/kWh utility IPP; ~26.47 rooftop)"
+    confidence: "literature"
+    notes: "Utility-scale IPP solar average"
+  Wind:
+    value: 65.0
+    unit: "USD/MWh"
+    low: 50.0
+    high: 85.0
+    source: "placeholder - to confirm with CEB"
+    confidence: "placeholder-to-confirm-with-CEB"
+    notes: "Mannar / IPP wind PPA estimate"
+  SPP Biomass:
+    value: 85.0
+    unit: "USD/MWh"
+    low: 70.0
+    high: 110.0
+    source: "placeholder - to confirm with CEB"
+    confidence: "placeholder-to-confirm-with-CEB"
+    notes: "Small power producer biomass tariff estimate"
+
+emissions_tco2_per_mwh:
+  Thermal-Oil:
+    value: 0.72
+    unit: "tCO2/MWh"
+    low: 0.65
+    high: 0.80
+    source: "IPCC / IEA emission factors for heavy fuel oil & diesel generation"
+    confidence: "literature"
+    notes: "Direct stack CO2 emissions"
+  Coal:
+    value: 0.96
+    unit: "tCO2/MWh"
+    low: 0.88
+    high: 1.05
+    source: "IPCC / IEA subcritical coal emission factor"
+    confidence: "literature"
+    notes: "Lakvijaya subcritical coal"
+  Major Hydro:
+    value: 0.0
+    unit: "tCO2/MWh"
+    low: 0.0
+    high: 0.02
+    source: "IPCC operational emission factor"
+    confidence: "literature"
+    notes: "Zero operational combustion emissions"
+  SPP Minihydro:
+    value: 0.0
+    unit: "tCO2/MWh"
+    low: 0.0
+    high: 0.0
+    source: "IPCC operational emission factor"
+    confidence: "literature"
+    notes: "Zero operational combustion emissions"
+  Solar:
+    value: 0.0
+    unit: "tCO2/MWh"
+    low: 0.0
+    high: 0.0
+    source: "IPCC operational emission factor"
+    confidence: "literature"
+    notes: "Zero operational combustion emissions"
+  Wind:
+    value: 0.0
+    unit: "tCO2/MWh"
+    low: 0.0
+    high: 0.0
+    source: "IPCC operational emission factor"
+    confidence: "literature"
+    notes: "Zero operational combustion emissions"
+  SPP Biomass:
+    value: 0.0
+    unit: "tCO2/MWh"
+    low: 0.0
+    high: 0.05
+    source: "IPCC biogenic accounting convention"
+    confidence: "literature"
+    notes: "Treated as biogenic carbon-neutral in grid dispatch"
+
+scenarios:
+  solar_target_shares:
+    value: [0.10, 0.20, 0.30]
+    unit: "fraction of annual energy"
+    low: 0.10
+    high: 0.30
+    source: "Study design (plus observed baseline ~21.2%)"
+    confidence: "data-derived"
+    notes: "Target solar energy shares simulated in Notebook 02"
+  demand_growth_rate_per_year:
+    value: 0.04
+    unit: "fraction/yr"
+    low: 0.02
+    high: 0.06
+    source: "placeholder - to confirm with CEB"
+    confidence: "placeholder-to-confirm-with-CEB"
+    notes: "Optional 5-year demand growth variant (~4%/yr) since 10-month dataset cannot estimate multi-year trend"
+
+resilience:
+  initial_soc_fraction:
+    value: 0.75
+    unit: "fraction"
+    low: 0.50
+    high: 1.00
+    source: "placeholder - to confirm with CEB"
+    confidence: "placeholder-to-confirm-with-CEB"
+    notes: "Assumed storage state of charge at onset of contingency event"
+  event_window_days:
+    value: 3
+    unit: "days"
+    low: 2
+    high: 5
+    source: "Study design (-3 to +3 days around event)"
+    confidence: "data-derived"
+    notes: "Pre- and post-event analysis window"
+  robust_z_threshold:
+    value: 3.5
+    unit: "sigma"
+    low: 3.0
+    high: 4.5
+    source: "Clustering Results/ methodology"
+    confidence: "data-derived"
+    notes: "Fallback anomaly threshold if Clustering Results/ is absent"

@@ -1,0 +1,21 @@
+incident_id,start_date,end_date,category,description,source_url,verification,detected_by_outlier_pipeline
+INC_001,2026-02-01,2026-02-01,Calendar / Holiday,Nawam Full Moon Poya Day (Sunday),https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026,Verified,False
+INC_002,2026-02-04,2026-02-04,Calendar / Holiday,National Independence Day,https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026,Verified,True
+INC_003,2026-02-15,2026-02-15,Calendar / Holiday,Mahasivarathri Day (Sunday),https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026,Verified,True
+INC_004,2026-03-02,2026-03-02,Calendar / Holiday,Medin Full Moon Poya Day,https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026,Verified,False
+INC_005,2026-03-21,2026-03-21,Calendar / Holiday,Id-Ul-Fitr (Ramazan Festival Day),https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026,Verified,False
+INC_006,2026-04-01,2026-04-01,Calendar / Holiday,Bak Full Moon Poya Day,https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026,Verified,False
+INC_007,2026-04-03,2026-04-03,Calendar / Holiday,Good Friday,https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026,Verified,False
+INC_008,2026-04-13,2026-04-14,Calendar / Holiday,Sinhala & Tamil New Year Holidays (Apr 13-14),https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026,Verified,True
+INC_009,2026-05-01,2026-05-02,Calendar / Holiday,Vesak Full Moon Poya & May Day (May 1-2),https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026,Verified,False
+INC_010,2026-05-15,2026-06-05,Weather / Monsoon Flood,Southwest Monsoon Heavy Rains & Kelani/Attanagalu Floods,https://www.newswire.lk/,Verified (news),True
+INC_011,2026-05-28,2026-05-28,Calendar / Holiday,Id-Ul-Alha (Hadji Festival Day),https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026,Verified,True
+INC_012,2026-05-30,2026-05-30,Calendar / Holiday,Adhi Poson Full Moon Poya Day,https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026,Verified,True
+INC_013,2026-06-29,2026-06-29,Calendar / Holiday,Poson Full Moon Poya Day,https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026,Verified,True
+INC_014,2026-08-26,2026-08-27,Calendar / Holiday,Milad-Un-Nabi & Nikini Full Moon Poya Day,https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026,Verified,True
+INC_015,2026-09-26,2026-09-26,Calendar / Holiday,Binara Full Moon Poya Day (Saturday),https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026,Verified,True
+INC_016,2026-10-17,2026-10-17,Grid Blackout / Plant Trip,Island-Wide Blackout (Norochcholai Unit 1 trip & frequency collapse 49.9->48.75 Hz),https://www.ft.lk/,Verified (news),True
+INC_017,2026-10-19,2026-10-21,Supply Shortage / Load-Shedding,Post-blackout 1-hr evening power cuts (300 MW coal deficit),https://www.batinfo.com/,Verified (news),True
+INC_018,2026-10-25,2026-10-25,Calendar / Holiday,Vap Full Moon Poya Day (Sunday),https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026,Verified,True
+INC_019,2026-11-08,2026-11-08,Calendar / Holiday,Deepavali Festival Day (Sunday),https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026,Verified,False
+INC_020,2026-11-24,2026-11-24,Calendar / Holiday,Ill Full Moon Poya Day,https://www.cbsl.gov.lk/en/about/about-the-bank/bank-holidays-2026,Verified,True
